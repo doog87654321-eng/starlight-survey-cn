@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星光勘测</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <header id="hud-top">
+    <div class="brand">✦ 星光勘测</div>
+    <div class="meter" title="燃料——每次推进都要烧油">
+      <span class="meter-label">燃料</span>
+      <div class="bar"><div id="fuel-fill" class="fill fuel"></div></div>
+      <span id="fuel-text" class="meter-value">100 / 100</span>
+    </div>
+    <div class="meter" title="船体——小行星会撞坏它">
+      <span class="meter-label">船体</span>
+      <div class="bar"><div id="hull-fill" class="fill hull"></div></div>
+      <span id="hull-text" class="meter-value">100 / 100</span>
+    </div>
+    <div class="stat" title="勘测数据——你的得分">◈ 勘测数据 <strong id="data-text">0</strong></div>
+    <div class="stat" title="信用点——用来买燃料">⬡ 信用点 <strong id="credits-text">60</strong></div>
+    <div class="stat" title="任务时钟">◷ <strong id="clock-text">T+00:00</strong></div>
+  </header>
+
+  <aside id="hud-side">
+    <div id="objective-text" class="objective">勘测星域：0 / 6 个星球——然后返回子午线之门</div>
+    <canvas id="minimap" width="220" height="160"></canvas>
+    <div class="log-title">发现日志</div>
+    <ul id="log-list"></ul>
+    <div class="hints">
+      <div id="scan-hint" class="hint" hidden>按 <b>E</b> 扫描这个星球</div>
+      <div id="dock-hint" class="hint" hidden>已停靠——用信用点加油</div>
+      <div id="scoop-hint" class="hint" hidden>正在烬线采集燃料蒸汽</div>
+    </div>
+  </aside>
+
+  <footer id="hud-bottom">
+    <span><b>WASD / ←↑→↓</b> 推进</span>
+    <span><b>点击</b>设置自动导航点</span>
+    <span><b>E</b> 扫描</span>
+    <span><b>R</b> 重开</span>
+    <span><b>P</b> 暂停</span>
+    <span><b>H</b> 帮助</span>
+  </footer>
+
+  <div id="title-screen" class="overlay" hidden>
+    <div class="panel">
+      <div class="eyebrow">原创勘测游戏 · STARLIGHT SURVEY</div>
+      <h1>星光<br>勘测</h1>
+      <p class="tagline">六个星球。一箱燃料。一片等你勘测的星域。</p>
+      <p class="brief">驾驶勘测船<i>红隼号</i>穿越未知的星域。扫描每一个星球，记录你的发现，在燃料——或船体——耗尽之前回到子午线之门。燃料就是抉择：越远的星球回报越高，而回家的路从来不免费。</p>
+      <button class="cta" onclick="document.getElementById('title-screen').hidden = true; window.dispatchEvent(new KeyboardEvent('keydown', {code: 'Enter'}))">开始勘测</button>
+      <p class="controls-line">WASD 推进 · 点击设置导航点 · E 扫描 · R 重开 · H 帮助</p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay" hidden>
+    <div class="panel">
+      <h2>已暂停</h2>
+      <p>按 P 或 Esc 继续飞行。</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay" hidden>
+    <div class="panel">
+      <h2 id="end-title">勘测完成</h2>
+      <pre id="end-stats"></pre>
+      <button class="cta" onclick="window.dispatchEvent(new KeyboardEvent('keydown', {code: 'Enter'}))">再飞一次</button>
+    </div>
+  </div>
+
+  <div id="help-panel" class="overlay" hidden>
+    <div class="panel">
+      <h2>操作指南</h2>
+      <p><b>WASD / 方向键</b>——推进。飞船会漂移：每次点火都要烧油，提前规划。</p>
+      <p><b>鼠标点击</b>——设置自动导航点，飞船会自己开过去。</p>
+      <p><b>E 或空格</b>——扫描范围内的星球。保持静止：扫描要几秒钟，漂出范围会中断。</p>
+      <p><b>空间站</b>——慢速飞进空间站的停靠圈，用信用点加油。</p>
+      <p><b>烬线</b>——从它的云层里免费采集燃料蒸汽。</p>
+      <p><b>小行星</b>——撞上会受伤。船体损伤无法修复。</p>
+      <p><b>目标</b>——勘测全部六个星球，然后返回子午线之门。</p>
+      <p class="controls-line">按 H 关闭本面板。</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

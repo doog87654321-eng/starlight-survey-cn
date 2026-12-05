@@ -1,0 +1,208 @@
+/* Starlight Survey — page and HUD styling. Dark glass panels over the
+   starfield, so the game itself stays the brightest thing on screen. */
+* { box-sizing: border-box; }
+
+/* Overlays use display:flex, which would beat the browser's built-in
+   [hidden] rule — so hidden wins explicitly. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05070f;
+  color: #dfe9ff;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+#app { position: relative; width: 100%; height: 100%; }
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(5, 8, 18, 0.92), rgba(5, 8, 18, 0.55) 80%, transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 15px;
+  color: #ffd76b;
+  white-space: nowrap;
+}
+
+.meter { display: flex; align-items: center; gap: 8px; }
+.meter-label { font-size: 11px; letter-spacing: 1.5px; color: #9fb4dd; }
+.meter-value { font-size: 12px; color: #dfe9ff; min-width: 58px; }
+
+.bar {
+  width: 110px;
+  height: 10px;
+  border: 1px solid rgba(223, 233, 255, 0.4);
+  border-radius: 5px;
+  overflow: hidden;
+  background: rgba(10, 16, 32, 0.8);
+}
+
+.fill { height: 100%; transition: width 0.15s linear; }
+.fill.fuel { background: linear-gradient(90deg, #ffb36b, #ffd76b); }
+.fill.hull { background: linear-gradient(90deg, #59d6ff, #8dff9e); }
+
+.stat { font-size: 13px; color: #bfeaff; white-space: nowrap; }
+.stat strong { color: #fff; font-size: 15px; }
+
+#hud-side {
+  position: absolute;
+  top: 56px;
+  right: 12px;
+  width: 240px;
+  padding: 12px;
+  background: rgba(8, 13, 28, 0.82);
+  border: 1px solid rgba(120, 140, 190, 0.35);
+  border-radius: 10px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.objective {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #ffd76b;
+  margin-bottom: 10px;
+}
+
+#minimap {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.log-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9fb4dd;
+  border-bottom: 1px solid rgba(120, 140, 190, 0.3);
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+}
+
+#log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 220px;
+  overflow: hidden;
+}
+
+#log-list li { margin-bottom: 6px; }
+#log-list .log-time { color: #7f93bd; font-variant-numeric: tabular-nums; }
+#log-list .log-empty { color: #7f93bd; font-style: italic; }
+
+.hints { margin-top: 8px; }
+.hint {
+  font-size: 12.5px;
+  color: #59d6ff;
+  background: rgba(89, 214, 255, 0.1);
+  border: 1px solid rgba(89, 214, 255, 0.35);
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-top: 6px;
+}
+
+#hud-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #8fa3c8;
+  background: linear-gradient(0deg, rgba(5, 8, 18, 0.9), transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+#hud-bottom b { color: #dfe9ff; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(5, 8, 18, 0.45), rgba(5, 8, 18, 0.88));
+  z-index: 10;
+}
+
+.panel {
+  max-width: 560px;
+  width: calc(100% - 48px);
+  padding: 30px 36px;
+  background: rgba(10, 16, 32, 0.94);
+  border: 1px solid rgba(255, 215, 107, 0.4);
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.panel h1 {
+  margin: 6px 0 4px;
+  font-size: 46px;
+  line-height: 1.05;
+  letter-spacing: 4px;
+  color: #fff;
+}
+
+.panel h2 { margin: 0 0 10px; font-size: 28px; letter-spacing: 3px; color: #ffd76b; }
+.eyebrow { font-size: 11px; letter-spacing: 3px; color: #59d6ff; }
+.tagline { font-size: 16px; color: #ffd76b; margin: 6px 0 14px; }
+.brief { font-size: 14.5px; line-height: 1.6; color: #c6d4f2; text-align: left; }
+.panel p { font-size: 14px; line-height: 1.55; color: #c6d4f2; }
+.panel p.controls-line { font-size: 12.5px; color: #8fa3c8; }
+#end-stats {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #fff;
+  white-space: pre-wrap;
+  text-align: left;
+  display: inline-block;
+  margin: 8px 0 16px;
+}
+
+.cta {
+  margin-top: 10px;
+  padding: 12px 30px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #0a1020;
+  background: linear-gradient(90deg, #ffd76b, #ffb36b);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.cta:hover { filter: brightness(1.08); }
